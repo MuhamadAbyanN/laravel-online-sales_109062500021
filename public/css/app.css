@@ -879,4 +879,13 @@ hr {
     .section-heading h2 {
         font-size: 23px
     }
+    svg {
+    max-width: 18px;
+    max-height: 18px;
+    }
+
+    .pagination {
+    list-style: none;
+    padding: 0;
+}
 }
