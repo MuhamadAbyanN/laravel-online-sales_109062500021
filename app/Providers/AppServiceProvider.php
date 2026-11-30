@@ -15,7 +15,7 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        Paginator::defaultView('pagination::default');
+        Paginator::defaultView('pagination.default');
 
         if (config('app.env') === 'production') {
             URL::forceScheme('https');
