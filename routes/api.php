@@ -8,11 +8,13 @@ use App\Http\Controllers\Api\V1\ProductController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
+    // Public catalog
     Route::get('/products', [ProductController::class, 'index']);
     Route::get('/products/{product:slug}', [ProductController::class, 'show']);
     Route::get('/categories', [ProductController::class, 'categories']);
     Route::get('/shipping-services', [ProductController::class, 'shippingServices']);
 
+    // Auth
     Route::post('/auth/login', [AuthController::class, 'login'])->middleware('throttle:10,1');
 
     Route::middleware('auth:sanctum')->group(function () {
@@ -23,6 +25,7 @@ Route::prefix('v1')->group(function () {
             Route::post('/checkout', [CheckoutController::class, 'store']);
             Route::get('/orders', [CustomerOrderController::class, 'index']);
             Route::get('/orders/{order}', [CustomerOrderController::class, 'show']);
+            Route::patch('/orders/{order}/cancel', [CustomerOrderController::class, 'cancel']);
         });
 
         Route::prefix('admin')->middleware('role:admin')->group(function () {
